@@ -1,0 +1,14 @@
+data_generation/output/*.csv
+data_generation/output/*.json
+monitoring/logs/
+monitoring/reports/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.DS_Store
+.vscode/settings.json
+screenshots/*.png
+screenshots/*.jpg
+!screenshots/.gitkeep
