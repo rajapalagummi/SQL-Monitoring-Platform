@@ -1,0 +1,1 @@
+remediation_id,anomaly_id,pipeline_id,issue_type,root_cause,remediation_action,assigned_to,status,opened_at,resolved_at,post_incident_notes

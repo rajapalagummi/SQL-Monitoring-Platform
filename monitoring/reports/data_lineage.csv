@@ -1,0 +1,6 @@
+lineage_id,source_system,source_table,target_table,transformation_type,data_owner,steward,last_updated,records_flowing
+1,SYNTHETIC_GENERATOR,raw_accounts,dim_accounts,FULL_LOAD,Data Engineering,Raja Palagummi,2026-10-15 11:28:08.239536,0
+2,SYNTHETIC_GENERATOR,raw_merchants,dim_merchants,FULL_LOAD,Data Engineering,Raja Palagummi,2026-10-15 11:28:08.239536,0
+3,SYNTHETIC_GENERATOR,raw_events,fact_transactions,INCREMENTAL,Data Engineering,Raja Palagummi,2026-10-15 11:28:08.239536,100000
+4,SYSTEM,fact_transactions,audit_anomaly_log,TRIGGER,Risk Team,SYSTEM,2026-10-15 11:28:08.239536,0
+5,SYSTEM,audit_anomaly_log,kpi_daily_snapshots,AGGREGATE,Analytics,SYSTEM,2026-10-15 11:28:08.239536,0

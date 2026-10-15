@@ -160,6 +160,7 @@ def bulk_load(conn, table_name: str, df: pd.DataFrame):
     buffer.seek(0)
     cols = ",".join(df.columns)
     with conn.cursor() as cur:
+        cur.execute(f"TRUNCATE {table_name} CASCADE")
         cur.copy_expert(
             f"COPY {table_name} ({cols}) FROM STDIN WITH CSV NULL '\\N'",
             buffer
@@ -306,7 +307,6 @@ def generate_kpi_snapshot():
     logger.info("\nGenerating KPI snapshot...")
     with get_connection() as conn:
         with conn.cursor() as cur:
-            # Generate for last 30 days of data
             cur.execute("""
                 SELECT DISTINCT DATE(initiated_at)
                 FROM fact_transactions
@@ -315,12 +315,13 @@ def generate_kpi_snapshot():
             """)
             dates = [row[0] for row in cur.fetchall()]
 
+    with get_connection() as conn:
+        conn.autocommit = True
         for d in dates:
             with conn.cursor() as cur:
                 cur.execute(
                     "CALL sp_generate_kpi_snapshot(%s)", (d,)
                 )
-        conn.commit()
     logger.info(f"  ✅ KPI snapshots generated for {len(dates)} dates")
 
 

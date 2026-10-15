@@ -1,0 +1,9 @@
+table_name,column_name,rule_type,severity,violations_detected,last_violation
+fact_transactions,status,VALUE_SET,HIGH,0,
+fact_transactions,merchant_id,REFERENTIAL,CRITICAL,0,
+fact_transactions,currency,VALUE_SET,HIGH,0,
+fact_transactions,amount,RANGE_CHECK,HIGH,0,
+fact_transactions,processing_ms,RANGE_CHECK,LOW,0,
+fact_transactions,ip_country,GEO_VALIDATION,HIGH,0,
+fact_transactions,account_id,REFERENTIAL,CRITICAL,0,
+dim_accounts,risk_tier,VALUE_SET,MEDIUM,5,2026-10-15 12:52:36.457913

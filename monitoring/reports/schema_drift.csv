@@ -1,0 +1,14 @@
+table_name,column_name,drift_type,occurrence_count,last_detected,unresolved_count
+dim_merchants,merchant_id,EXTRA_COLUMN,1,2026-04-10 22:16:53.597549,1
+dim_merchants,merchant_name,EXTRA_COLUMN,1,2026-04-10 22:16:53.597549,1
+dim_merchants,is_high_risk,EXTRA_COLUMN,1,2026-04-10 22:16:53.597549,1
+dim_merchants,merchant_category,EXTRA_COLUMN,1,2026-04-10 22:16:53.597549,1
+dim_merchants,country,EXTRA_COLUMN,1,2026-04-10 22:16:53.597549,1
+dim_accounts,credit_limit,EXTRA_COLUMN,1,2026-04-10 22:16:53.412940,1
+dim_accounts,is_active,EXTRA_COLUMN,1,2026-04-10 22:16:53.412940,1
+dim_accounts,account_holder,EXTRA_COLUMN,1,2026-04-10 22:16:53.412940,1
+dim_accounts,country,EXTRA_COLUMN,1,2026-04-10 22:16:53.412940,1
+dim_accounts,risk_tier,EXTRA_COLUMN,1,2026-04-10 22:16:53.412940,1
+dim_accounts,account_id,EXTRA_COLUMN,1,2026-04-10 22:16:53.412940,1
+dim_accounts,region,EXTRA_COLUMN,1,2026-04-10 22:16:53.412940,1
+dim_accounts,account_type,EXTRA_COLUMN,1,2026-04-10 22:16:53.412940,1

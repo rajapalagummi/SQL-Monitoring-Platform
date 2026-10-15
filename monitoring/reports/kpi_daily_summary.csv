@@ -1,0 +1,1 @@
+snapshot_id,snapshot_date,total_transactions,total_volume,failed_count,flagged_count,anomaly_count,schema_drift_count,sla_breach_count,avg_amount,success_rate_pct,avg_processing_ms,created_at

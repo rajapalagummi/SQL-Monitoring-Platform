@@ -1,0 +1,9 @@
+{"timestamp": "2026-04-10T19:20:49.625021", "scenario": "VOLUME_VELOCITY", "status": "OK", "details": {"spike_days": 0, "max_ratio": 0, "threshold": 3.0}}
+{"timestamp": "2026-04-10T19:20:50.508784", "scenario": "FAILED_TRANSACTIONS", "status": "ALERT", "details": {"alert_days": 30, "max_fail_rate": 7.56, "threshold_pct": 5.0}}
+{"timestamp": "2026-04-10T19:20:52.398008", "scenario": "GEO_MISMATCH", "status": "ALERT", "details": {"alert_days": 30, "max_mismatch_pct": 4.79}}
+{"timestamp": "2026-04-10T19:20:52.873586", "scenario": "HIGH_RISK_MERCHANTS", "status": "ALERT", "details": {"high_risk_merchants_active": 50, "total_volume": 48312164.519999996}}
+{"timestamp": "2026-04-10T19:20:53.100112", "scenario": "LARGE_TRANSACTIONS", "status": "ALERT", "details": {"total": 100, "critical_count": 100, "max_amount": 500000.0}}
+{"timestamp": "2026-04-10T19:20:53.986074", "scenario": "SLA_BREACHES", "status": "ALERT", "details": {"alert_days": 30, "max_breach_pct": 8.53, "threshold_pct": 2.0}}
+{"timestamp": "2026-04-10T19:20:54.005590", "scenario": "PIPELINE_HEALTH", "status": "ALERT", "details": {"total_pipelines": 3, "failed_pipelines": 1, "total_records": 10555000, "sla_violations": 13}}
+{"timestamp": "2026-04-10T19:20:54.018239", "scenario": "SCHEMA_DRIFT", "status": "ALERT", "details": {"total_drift_events": 13, "unresolved": 13}}
+{"timestamp": "2026-04-10T19:20:54.028785", "scenario": "OPEN_REMEDIATIONS", "status": "OK", "details": {"open_items": 0}}

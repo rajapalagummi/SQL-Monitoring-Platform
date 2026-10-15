@@ -1,0 +1,4 @@
+pipeline_name,total_runs,successful,failed,sla_met_pct,total_records,total_schema_violations,last_run
+load_fact_transactions,498,498,0,100.0,49800000,0,2026-10-15 12:59:18.645096
+load_dim_merchants,5,5,0,0.0,25000,25,2026-10-15 12:52:36.709443
+load_dim_accounts,7,5,2,0.0,250000,40,2026-10-15 12:52:36.457913
