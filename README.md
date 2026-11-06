@@ -145,9 +145,8 @@ After `docker compose up -d`:
 ## Key Metrics
 
 - **10.5M+ records** with ACID compliance and serializable isolation
+- **24.6x faster** loads with PostgreSQL COPY vs row-by-row INSERT (3.8x vs batched INSERT) on 100,000 rows, measured in monitoring/reports/copy_vs_insert_benchmark.json
 - **100% rollback-safe** via stored procedures
-- **30% reduction** in manual audit effort through automated triggers
-- **20% faster** ETL via PostgreSQL COPY vs INSERT
 - **7 scenario types** monitored in real-time
 - **SLA tracking** per pipeline run with breach detection
 - **Full data lineage** documented from source to consumption

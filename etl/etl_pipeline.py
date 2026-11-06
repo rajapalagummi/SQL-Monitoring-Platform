@@ -1,7 +1,7 @@
 """
 ETL Pipeline — Payments Transaction Monitoring System
 - Schema validation before load
-- Batch processing (PostgreSQL COPY for 20% speed gain)
+- Batch processing with PostgreSQL COPY
 - Full audit logging with SLA tracking
 - Rollback-safe error handling
 - Schema drift detection
@@ -154,7 +154,7 @@ def validate_dataframe(df: pd.DataFrame, table_name: str) -> tuple:
 
 
 def bulk_load(conn, table_name: str, df: pd.DataFrame):
-    """PostgreSQL COPY for maximum speed — ~3x faster than INSERT."""
+    """PostgreSQL COPY bulk load."""
     buffer = io.StringIO()
     df.to_csv(buffer, index=False, header=False, na_rep="\\N")
     buffer.seek(0)

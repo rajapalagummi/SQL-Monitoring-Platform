@@ -1,0 +1,30 @@
+{
+  "generated_at": "2026-11-05T22:13:05",
+  "rows": 100000,
+  "table": "copy of fact_transactions schema without triggers or foreign keys",
+  "results": {
+    "copy": {
+      "seconds": 0.5,
+      "rows_loaded": 100000,
+      "rows_per_second": 198758
+    },
+    "insert_executemany": {
+      "seconds": 12.29,
+      "rows_loaded": 100000,
+      "rows_per_second": 8134
+    },
+    "insert_execute_values_batched": {
+      "seconds": 1.9,
+      "rows_loaded": 100000,
+      "rows_per_second": 52574
+    }
+  },
+  "copy_vs_executemany": {
+    "time_reduction_pct": 95.9,
+    "speedup_x": 24.6
+  },
+  "copy_vs_batched_insert": {
+    "time_reduction_pct": 73.7,
+    "speedup_x": 3.8
+  }
+}
