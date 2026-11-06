@@ -1,6 +1,7 @@
 import io
 import json
 import os
+import sys
 import time
 from datetime import datetime
 from pathlib import Path
@@ -11,8 +12,9 @@ from psycopg2.extras import execute_values
 
 ROOT = Path(__file__).parent.parent
 CSV = ROOT / "data_generation" / "output" / "fact_transactions.csv"
-OUT = ROOT / "monitoring" / "reports" / "copy_vs_insert_benchmark.json"
-N_ROWS = 100_000
+N_ROWS = int(sys.argv[1]) if len(sys.argv) > 1 else 100_000
+CHUNK = 500_000
+OUT = ROOT / "monitoring" / "reports" / ("copy_vs_insert_benchmark.json" if N_ROWS == 100_000 else f"copy_vs_insert_benchmark_{N_ROWS}.json")
 COLS = ["account_id", "merchant_id", "method_id", "amount", "currency", "transaction_type",
         "status", "initiated_at", "settled_at", "ip_country", "device_type", "processing_ms"]
 DB = {
@@ -44,21 +46,24 @@ def load_execute_values(cur, df):
     execute_values(cur, f"INSERT INTO bench ({','.join(COLS)}) VALUES %s", rows_of(df), page_size=1000)
 
 
-def timed(conn, fn, df):
+def timed(conn, fn):
     with conn.cursor() as cur:
         cur.execute("TRUNCATE bench")
         conn.commit()
-        start = time.perf_counter()
-        fn(cur, df)
-        conn.commit()
-        seconds = time.perf_counter() - start
+        seconds = 0.0
+        for df in pd.read_csv(CSV, nrows=N_ROWS, usecols=COLS, chunksize=CHUNK):
+            df = df[COLS]
+            start = time.perf_counter()
+            fn(cur, df)
+            conn.commit()
+            seconds += time.perf_counter() - start
         cur.execute("SELECT COUNT(*) FROM bench")
         loaded = cur.fetchone()[0]
+    print(f"{fn.__name__}: {loaded:,} rows in {seconds:.1f}s", flush=True)
     return {"seconds": round(seconds, 2), "rows_loaded": loaded, "rows_per_second": round(loaded / seconds)}
 
 
 def run():
-    df = pd.read_csv(CSV, nrows=N_ROWS, usecols=COLS)[COLS]
     conn = psycopg2.connect(**DB)
     with conn.cursor() as cur:
         cur.execute("DROP TABLE IF EXISTS bench")
@@ -66,9 +71,9 @@ def run():
     conn.commit()
 
     results = {
-        "copy": timed(conn, load_copy, df),
-        "insert_executemany": timed(conn, load_executemany, df),
-        "insert_execute_values_batched": timed(conn, load_execute_values, df),
+        "copy": timed(conn, load_copy),
+        "insert_executemany": timed(conn, load_executemany),
+        "insert_execute_values_batched": timed(conn, load_execute_values),
     }
     with conn.cursor() as cur:
         cur.execute("DROP TABLE bench")
@@ -78,7 +83,9 @@ def run():
     c = results["copy"]["seconds"]
     report = {
         "generated_at": datetime.now().isoformat(timespec="seconds"),
-        "rows": N_ROWS,
+        "rows": results["copy"]["rows_loaded"],
+        "chunk_size": CHUNK,
+        "timing": "load time only, excluding CSV read; summed over chunks",
         "table": "copy of fact_transactions schema without triggers or foreign keys",
         "results": results,
         "copy_vs_executemany": {
